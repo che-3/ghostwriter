@@ -53,6 +53,18 @@ struct SuggestionsPane: View {
                     }
                     .frame(width: 200)
                 }
+                SettingRow(SuggestionsSetting.pause) {
+                    HStack {
+                        Text(preferences.suggestionPause == 0
+                             ? "Off" : "\(preferences.suggestionPause.formatted(.number.precision(.fractionLength(1)))) s")
+                            .monospacedDigit()
+                            .foregroundStyle(.secondary)
+                        Slider(value: $preferences.suggestionPause, in: Preferences.suggestionPauseRange, step: 0.1) {
+                            Text("Pause before suggestions show")
+                        }
+                        .frame(width: 200)
+                    }
+                }
                 SettingRow(SuggestionsSetting.textSize) {
                     HStack {
                         Text(preferences.overlayTextScale.formatted(.percent.precision(.fractionLength(0))))
@@ -142,7 +154,7 @@ extension CompletionLength {
 
 enum SuggestionsSetting: SettingKey {
     case showSuggestions, length, insideText, drafts, punctuation, space, escape
-    case emoji, opacity, textSize, keyHint, onDemand, shorterOnBattery, smallerModel, tryIt
+    case emoji, opacity, textSize, pause, keyHint, onDemand, shorterOnBattery, smallerModel, tryIt
 
     var text: SettingText {
         switch self {
@@ -154,6 +166,7 @@ enum SuggestionsSetting: SettingKey {
         case .space: SettingText("Take the space after the next word", keywords: ["accept"])
         case .escape: SettingText("When you press Escape", keywords: ["esc", "dismiss", "pause", "hide"])
         case .emoji: SettingText("Suggest emoji", subtitle: "Type a colon and a word, for example :smile, to pick an emoji.", keywords: ["colon", "smile"])
+        case .pause: SettingText("Pause before suggestions show", subtitle: "Seconds after your last key. Off shows them while you type.", keywords: ["delay", "wait", "pause", "realtime"])
         case .textSize: SettingText("Suggestion text size", subtitle: "100% matches the text you type.", keywords: ["font", "bigger", "smaller", "scale", "appearance"])
         case .opacity: SettingText("Suggestion opacity", keywords: ["transparency", "ghost", "grey", "gray", "appearance"])
         case .keyHint: SettingText("Show the accept key after a suggestion", keywords: ["tab", "hint", "keycap", "hide"])
